@@ -1,6 +1,6 @@
 import pytest
 
-from dryruns import DryRunMethod, dry
+from dryruns.dry import DryRunMethod, dry
 
 
 def test_base_sync() -> None:

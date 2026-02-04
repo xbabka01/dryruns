@@ -44,3 +44,7 @@ class MethodDecorator[**P, I, V]:
                 return MethodType(condition.method, instance)
         else:
             return MethodType(self.default, instance)
+
+
+def conditional[**P, I, V](method: Callable[Concatenate[I, P], V]) -> MethodDecorator[P, I, V]:
+    return MethodDecorator(method=method)

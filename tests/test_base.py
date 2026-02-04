@@ -1,11 +1,11 @@
 import pytest
 
-from dryruns import MethodDecorator
+from dryruns.base import MethodDecorator, conditional
 
 
 def test_base_sync() -> None:
     class Test:
-        @MethodDecorator
+        @conditional
         def test(self) -> int:
             return 1
 
@@ -16,7 +16,7 @@ def test_base_sync() -> None:
 
 async def test_base_async() -> None:
     class Test:
-        @MethodDecorator
+        @conditional
         async def test(self) -> int:
             return 1
 
@@ -31,7 +31,7 @@ async def test_on_sync(val: bool) -> None:
         def __init__(self, val: bool) -> None:
             self.val = val
 
-        @MethodDecorator
+        @conditional
         def test(self) -> int:
             return False
 
@@ -50,7 +50,7 @@ async def test_on_async(val: bool) -> None:
         def __init__(self, val: bool) -> None:
             self.val = val
 
-        @MethodDecorator
+        @conditional
         async def test(self) -> int:
             return False
 
