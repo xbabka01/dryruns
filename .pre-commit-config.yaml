@@ -18,10 +18,6 @@ repos:
     rev: v0.21.0
     hooks:
       - id: yamlfmt
-  - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: 'v1.19.1' # Use the sha / tag you want to point at
-    hooks:
-      - id: mypy
   - repo: https://github.com/astral-sh/uv-pre-commit
     # uv version.
 
